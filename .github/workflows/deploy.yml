@@ -40,8 +40,9 @@ jobs:
           pip install -r requirements.txt
 
       - name: Generate static site
-        # env:
-        #   PROXY_SERVER_URL: ${{ secrets.PROXY_SERVER_URL }}
+        env:
+          # The Technion server blocks GitHub runners, so fetch via Open Web Calendar.
+          ICS_URL_OVERRIDE: "https://open-web-calendar.hosted.quelltext.eu/calendar.ics?url=https%3A%2F%2Fcalendars.technion.ac.il%2Fwp-json%2Fr34icspro%2Fv5%2Fics%2F6357932be5d1b11a5426888c6e3d9acf43acd7bd%2Fstudents"
         run: |
           PROXY_ARG=""
           if [ -n "$PROXY_SERVER_URL" ]; then

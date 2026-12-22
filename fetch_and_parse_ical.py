@@ -171,6 +171,8 @@ def main() -> None:
 
     output_path = args.output_path
     result = fetch_and_parse(proxy=args.proxy_server)
+    if not result:
+        raise SystemExit("No semesters found in the calendar")
 
     if output_path == "-":
         print(format_json(result))
